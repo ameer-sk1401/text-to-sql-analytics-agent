@@ -1,0 +1,9 @@
+[project]
+name = "text-to-sql-analytics-agent"
+version = "1.0.0"
+description = "Text-to-SQL analytics agent with schema retrieval, guarded DuckDB execution, evals, DSPy optimization, and QLoRA fine-tuning."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/*.duckdb
+data/sft/train.jsonl
+reports/traces/
+reports/eval_report.*
+artifacts/qwen2.5-7b-text-to-sql-qlora/
+artifacts/qwen2.5-7b-text-to-sql-merged/
+*.pem
+*.key

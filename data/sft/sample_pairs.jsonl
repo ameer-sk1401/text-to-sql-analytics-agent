@@ -1,0 +1,4 @@
+{"question":"What is revenue by month?","sql":"SELECT date_trunc('month', order_date) AS month, SUM(total) AS revenue FROM orders WHERE status = 'completed' GROUP BY 1 ORDER BY 1"}
+{"question":"Which customers spend the most?","sql":"SELECT c.name AS customer, SUM(o.total) AS revenue FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.name ORDER BY revenue DESC LIMIT 5"}
+{"question":"How many orders are in each status?","sql":"SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC"}
+{"question":"What are the top products by revenue?","sql":"SELECT p.name AS product, SUM(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN products p ON p.product_id = oi.product_id JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY p.name ORDER BY revenue DESC LIMIT 5"}

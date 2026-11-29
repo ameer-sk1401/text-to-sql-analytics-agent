@@ -1,0 +1,48 @@
+{
+  "optimizer": "fallback_execution_feedback",
+  "system_suffix": "Prefer compact DuckDB SQL. Repair unknown columns by choosing the closest schema column. Use completed orders for revenue metrics.",
+  "few_shots": [
+    {
+      "question": "What is revenue by month?",
+      "sql": "SELECT date_trunc('month', order_date) AS month, SUM(total) AS revenue FROM orders WHERE status = 'completed' GROUP BY 1 ORDER BY 1 LIMIT 200"
+    },
+    {
+      "question": "How many orders are in each status?",
+      "sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC LIMIT 200"
+    },
+    {
+      "question": "Which customers spend the most?",
+      "sql": "SELECT c.name AS customer, SUM(o.total) AS revenue FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY c.name ORDER BY revenue DESC LIMIT 5"
+    },
+    {
+      "question": "What are the top products by revenue?",
+      "sql": "SELECT p.name AS product, SUM(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN products p ON p.product_id = oi.product_id JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY p.name ORDER BY revenue DESC LIMIT 5"
+    },
+    {
+      "question": "Which product categories generate the most revenue?",
+      "sql": "SELECT p.category, SUM(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN products p ON p.product_id = oi.product_id JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY p.category ORDER BY revenue DESC LIMIT 200"
+    },
+    {
+      "question": "What is the average order value?",
+      "sql": "SELECT AVG(total) AS average_order_value FROM orders WHERE status = 'completed' LIMIT 200"
+    },
+    {
+      "question": "How many customers do we have?",
+      "sql": "SELECT COUNT(*) AS customer_count FROM customers LIMIT 200"
+    },
+    {
+      "question": "What is total revenue?",
+      "sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'completed' LIMIT 200"
+    }
+  ],
+  "dev_summary": {
+    "total_cases": 30,
+    "execution_accuracy": 1.0,
+    "sql_validity_rate": 1.0,
+    "average_attempts": 1.0,
+    "latency_ms_p50": 29.416750499876798,
+    "latency_ms_p95": 103.73199140005909,
+    "average_cost_usd": 0.00010003333333333334,
+    "total_cost_usd": 0.003001
+  }
+}
